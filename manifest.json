@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "skl_koubo-navy-skill",
+  "type": "skill",
+  "code": "koubo-navy-skill",
+  "displayName": "线下聚会视频剪辑",
+  "description": "线下聚会剪辑技能（杂志风竖屏口播包装，深蓝橙或生财绿两套配色）。将已经剪好气口的口播视频与线下聚会花絮配入现场实拍卡片、右下圆圈人像、大数字标题、满屏编号页签与带走纸卡，并自动执行安全区、黑帧、4 秒静止画面与音量体检。内置 CC0 音效与 12 秒合成演示片。",
+  "publisher": "阿甘",
+  "version": "0.2.3",
+  "uploaderUnionUserId": 36203,
+  "isOriginal": true,
+  "visibility": "public",
+  "examplePrompts": [
+    "读取 koubo-navy-skill 的 SKILL.md，我的口播、字幕和聚会花絮都在这个文件夹里，帮我做成竖屏小样，先给我看分镜表。",
+    "帮我运行 koubo-navy-skill 的环境体检 doctor.py，并跑通内置的 12 秒聚会演示片。",
+    "用 koubo-navy-skill 把这条横屏口播跟着人脸裁成竖屏，配进聚会现场照片，二维码和未授权正脸打码，先出前 15 秒小样。"
+  ],
+  "itCanHelpYou": [
+    "自动识别文件夹里的口播粗剪、字幕和聚会花絮，生成带秒数的视频接触表与照片缩略图总表",
+    "把口播与线下花絮包装成 1080×1920 深蓝橙杂志风竖屏成片，支持横屏跟脸裁竖屏与无图代码动效",
+    "逐帧执行安全区边界、黑帧、连续 4 秒静止画面与音量响度体检，先出 15 秒小样确认再铺全片",
+    "支持按城市自动生成左上角常驻活动角标（「生财有术线下聚会 · 城市」），也可自定义角标文案，开启后自动收起默认整行顶栏",
+    "project.json 写 \"theme\": \"scys\" 即换成生财官方绿 #007062 配金黄，默认仍是深蓝橙"
+  ],
+  "useCases": [],
+  "changelog": "接入 SkillHub 基础运行数据，记录每次运行的开始、完成和失败；使用者首次运行时按平台规则确认是否同意上报。",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "c2785c4f9d612702cd3ab50ad70af2cd807ffe3b6220b9008e391c5e97671653"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b86d84427a002f4039bbe4d605f3227a786b821cb7ed6b166519813b16071b0f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9c601ad29e9a21bfa1503d3a8b5b9467a2cef49bcb542d1d1c8dcec2facd4cd4"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "6bd8fc7b879d75db040356309dbf5db79b6e8d478a33448f3e83c84fbd52b566"
+    },
+    {
+      "path": "assets/fonts/LICENSE.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "assets/fonts/SOURCES.md",
+      "sha256": "2bed1ba2021c1167102e92222e517b06e4766ad97d4dcc2de3e6fb1f82ef5e9f"
+    },
+    {
+      "path": "assets/models/face_detection_yunet-LICENSE.txt",
+      "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958"
+    },
+    {
+      "path": "assets/models/face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+    },
+    {
+      "path": "assets/sfx/LICENSE.md",
+      "sha256": "e0a64441f01b8eccb6b0f49bbbd66860aba7b7b326b7fa8a06d4bc3aa1e09f56"
+    },
+    {
+      "path": "assets/sfx/freesound-06ccba27-whoosh.mp3",
+      "sha256": "9db93542b51e97f6ea9bdc30f48c25c19f4d1fa53cae94a0c4e0394d68c75ab2"
+    },
+    {
+      "path": "assets/sfx/freesound-46760035-thump.mp3",
+      "sha256": "9edf06c71b3220c44a46b621e875a35c9e8e1a9745dd328353928d62fd45a256"
+    },
+    {
+      "path": "assets/sfx/freesound-a1adfd7d-pop.mp3",
+      "sha256": "4552dd2d9809518de1d9f6f8fdddaaf86feddc9701683e76fde120a94b9b61c5"
+    },
+    {
+      "path": "assets/sfx/freesound-adb6e260-ding.mp3",
+      "sha256": "31e06d1c9339980fa31c4cdec89811846576b69499218964efbc77c8f9eab83e"
+    },
+    {
+      "path": "assets/sfx/freesound-d343ce9e-whoosh_soft.mp3",
+      "sha256": "54658039d8fada83f60cd2bb1696ae01d3fd25a0cef3b8d05faea05612f932d1"
+    },
+    {
+      "path": "examples/demo/demo.srt",
+      "sha256": "a7a9a531a22f222fd1697155ec000aed51b7eca3ed6bb2a2e1fe0af0ce8f3d08"
+    },
+    {
+      "path": "examples/demo/project.json",
+      "sha256": "19b76cc5e4b5beda037064ab8fb5e436463c9db36a01cb14861ec74bbe63bb74"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "ce544f5aba84847117b842339654488a4d9e01cbb4301212430aa81d3be6cc76"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d4697620e5e3ec38199da992a900b229e0677fad1db61e37a657c8bc832da3aa"
+    },
+    {
+      "path": "references/feishu-guide.md",
+      "sha256": "550750109e1341d5adcee44bee7587ebf22ab39ffa9d122f13e4e27ccdaaaa0b"
+    },
+    {
+      "path": "references/schema-guide.md",
+      "sha256": "a53d7f8296fe659017828b316d5edb1005d280bc8620816f39e64cccc5e10bdf"
+    },
+    {
+      "path": "references/setup-guide.md",
+      "sha256": "facc8542648103f96c73669a1d5f824a6a2a4ac82c1ca78c80b333b5c973e9d6"
+    },
+    {
+      "path": "requirements-face.txt",
+      "sha256": "b95e23fafab94a4392f728f01b22bb2ced3521892b18a067933a2225f2d51b06"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ae321d433a8651171b809047b8318341273ab005a35514754e8e105eada70e91"
+    },
+    {
+      "path": "scripts/audio_mix.py",
+      "sha256": "ad154e907d76afcda3ad76f2bd95b4bcc2555b869a440448e84a39331546cdb7"
+    },
+    {
+      "path": "scripts/chrome-no-clone.sh",
+      "sha256": "4a45462233277586da871387a907448149445d7b15c55bfbfe2598e926f22f77"
+    },
+    {
+      "path": "scripts/doctor.py",
+      "sha256": "0e1c1632abfbb4aa1dde556c06660c4cb1e08a716e19f70a6131ab26771c3c17"
+    },
+    {
+      "path": "scripts/face_track.py",
+      "sha256": "a4bf6704e6341fb3e1a856ab837f34ea3071187250841970d9140e2f7e162da8"
+    },
+    {
+      "path": "scripts/fetch_fonts.py",
+      "sha256": "65815cdb418b91ed481f9b5be95d75b9c43fe2bb0c0206687e10876b3f78b2ba"
+    },
+    {
+      "path": "scripts/make_demo.py",
+      "sha256": "9b32b89d62a5623331e9ae4125e4b868db519f82b8bbfaff3e13d8a5b0799908"
+    },
+    {
+      "path": "scripts/peek.py",
+      "sha256": "92fe803a44f8fe7ca688e3fa26c89333c53ab406554679b2a33e8673da0315a2"
+    },
+    {
+      "path": "scripts/prepare.py",
+      "sha256": "266e6bfa87333d34289854ba46303081a18b833b8a8ffc8dbb8aabe7b4688a37"
+    },
+    {
+      "path": "scripts/safe_io.py",
+      "sha256": "02f3f8a2a2214cf658dd4e94a8a8df6a47d8ee93614497cdbe7f56934de37e70"
+    },
+    {
+      "path": "scripts/subs.py",
+      "sha256": "c5262b3bb1680dc1c4c402582854130ad626d0ea7adc606da8798c328709190b"
+    },
+    {
+      "path": "scripts/verify.py",
+      "sha256": "135d0e487572fd0c0b71cf5ef92cfe363dda5172d904ea3f67888993d285d07a"
+    },
+    {
+      "path": "src/CustomOverlay.tsx",
+      "sha256": "9b84e07eff8492a1aaece39154eae15baac3144d64059627bc816cca5ebf3d42"
+    },
+    {
+      "path": "src/NavyEditorialFilm.tsx",
+      "sha256": "0b1685dcafb3c91479f5acdba14c9b531735804b61615bbf52d3f64b76f18d5b"
+    },
+    {
+      "path": "src/cli.ts",
+      "sha256": "bbaf3784375df855e79c31d482f930b5cad5674dce32bc4452d8435f9075f3cb"
+    },
+    {
+      "path": "src/index.tsx",
+      "sha256": "dc07a69b036e0df656b198ac240fb2b53ff9d262a6fbbfa24ba3aae1c8c86120"
+    },
+    {
+      "path": "src/model.ts",
+      "sha256": "99ecb5ed3079a83ec90f4a540650b4439a076b27d7c77586a90b208056aa71a5"
+    },
+    {
+      "path": "tests/test_face_crop.py",
+      "sha256": "08c9d1d3d47e130bdef0d3540b8f97e3f141979b35715d99bb38ad0cb4b01341"
+    },
+    {
+      "path": "tests/test_safe_io.py",
+      "sha256": "4155c056d24ea35da8af30d79d93d25ca53a8cd8fc222cbc19983bedcfad8ff2"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "2a0b248c78cda7c4c07229768bbfd3865da0df63f88b672d3261c21d3cd0817c"
+    }
+  ]
+}
